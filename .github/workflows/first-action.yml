@@ -8,6 +8,13 @@ on:
        - '.github/workflows/**'
        - '!docs/**'
 jobs:
+  jobthatrunsonlyinDevelopment:
+    if: github.ref == 'refs/heads/development'
+    environment: ${{ github.ref == 'refs/heads/development' && 'DEVELOPMENT' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "This step only runs in the development environment."
+
   prashanthsfirstjob:
     runs-on: ubuntu-latest
     outputs:

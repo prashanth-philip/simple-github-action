@@ -8,7 +8,9 @@ on:
        - '.github/workflows/**'
        - '!docs/**'
 jobs:
-  jobthatrunsonlyinDevelopment:
+  jobthatrunsonlyinDevelopmentBrachCheckinPushes:
+  #This job will only run when there is a push to the development branch  
+  #It read a variable from the repository variables stored under Environment DEVELOPMENT and displays it in the logs 
     if: github.ref == 'refs/heads/development'
     environment: ${{ github.ref == 'refs/heads/development' && 'DEVELOPMENT' }}
     runs-on: ubuntu-latest

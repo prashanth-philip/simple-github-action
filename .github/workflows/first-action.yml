@@ -18,6 +18,8 @@ jobs:
         env:
           ENV_VARIABLE1: ${{ vars.ENV_VARIABLE1 }}
         run: echo "$ENV_VARIABLE1"
+      - name: Display vars.ENV_VARIABLE1 directly without setting it as an env variable
+        run: echo "${{ vars.ENV_VARIABLE1 }}"
 
   prashanthsfirstjob:
     runs-on: ubuntu-latest

@@ -14,6 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo "This step only runs in the development environment."
+      - name: Display ENV_VARIABLE1
+        env:
+          ENV_VARIABLE1: ${{ vars.ENV_VARIABLE1 }}
+        run: echo "$ENV_VARIABLE1"
 
   prashanthsfirstjob:
     runs-on: ubuntu-latest
